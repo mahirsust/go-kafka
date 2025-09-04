@@ -41,6 +41,21 @@ curl --location --request POST "http://localhost:3000/api/v1/comments" --header 
 - Zookeeper is exposed on `localhost:22181`.
 - The default topic used is `comments`.
 
+## Kafka Library Used: Sarama
+
+This project uses the [Sarama](https://github.com/IBM/sarama) library for Kafka integration in Go.
+
+**About Sarama:**
+- Sarama is a popular, well-maintained Go client library for Apache Kafka.
+- It supports both producers and consumers, as well as advanced Kafka features.
+- Sarama is known for its reliability, performance, and active community support.
+- Documentation and examples are available on the [GitHub repository](https://github.com/IBM/sarama).
+
+In this project, Sarama is used to:
+- Connect to Kafka brokers
+- Produce messages to a topic (`producer/producer.go`)
+- Consume messages from a topic (`worker/worker.go`)
+
 ## Troubleshooting
 - If the consumer or producer cannot connect, ensure Kafka is running and accessible at `localhost:29092`.
 - Check Docker logs for Kafka errors:
@@ -48,6 +63,3 @@ curl --location --request POST "http://localhost:3000/api/v1/comments" --header 
   docker-compose logs kafka
   ```
 - Make sure ports are not blocked by firewall or used by other services.
-
-## License
-MIT
